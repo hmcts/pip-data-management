@@ -69,11 +69,11 @@ class EtFortnightlyPressListFileConverterTest {
         assertThat(outputHtml).as("No html found").isNotEmpty();
 
         assertThat(document.title()).as("incorrect title found.")
-            .isEqualTo("Employment Tribunals Fortnightly List");
+            .isEqualTo("Employment Tribunal Advance Hearing List");
 
         assertThat(document.getElementsByClass("govuk-heading-l")
                        .get(0).text())
-            .as(HEADER_TEXT).contains("Employment Tribunals Fortnightly List: " + REGION);
+            .as(HEADER_TEXT).contains("Employment Tribunal Advance Hearing List: " + REGION);
 
         assertThat(document.getElementsByClass(LINK_CLASS).get(0)
                        .getElementsByTag("a").get(0)
@@ -120,11 +120,11 @@ class EtFortnightlyPressListFileConverterTest {
         assertThat(outputHtml).as("No html found").isNotEmpty();
 
         assertThat(document.title()).as("incorrect title found.")
-            .isEqualTo("Tribiwnlysoedd Cyflogaeth Rhestr Ddyddiol");
+            .isEqualTo("Rhestr Gwrandawiadau Ymlaen llaw y Tribiwnlys Cyflogaeth");
 
         assertThat(document.getElementsByClass("govuk-heading-l")
                        .get(0).text())
-            .as(HEADER_TEXT).contains("Tribiwnlysoedd Cyflogaeth Rhestr Ddyddiol: " + REGION);
+            .as(HEADER_TEXT).contains("Rhestr Gwrandawiadau Ymlaen llaw y Tribiwnlys Cyflogaeth: " + REGION);
 
         assertThat(document.getElementsByClass(LINK_CLASS).get(0)
                               .getElementsByTag("a").get(0)

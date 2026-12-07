@@ -49,7 +49,7 @@ class EtDailyListFileConverterTest {
             .hasSize(3)
             .extracting(Element::text)
             .containsExactly(
-                "Employment Tribunals Daily List: " + REGION_NAME,
+                "Employment Tribunal Daily Hearing List: " + REGION_NAME,
                 "Venue: Leicester Crown Court",
                 "Venue: Nottingham Justice Centre"
             );
