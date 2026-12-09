@@ -8,9 +8,9 @@ maintainers:
   - name: HMCTS PIP Team
 dependencies:
   - name: java
-    version: 6.1.1
+    version: 6.1.2
     repository: oci://hmctsprod.azurecr.io/helm
   - name: blobstorage
-    version: 2.3.1
+    version: 2.3.2
     repository: oci://hmctsprod.azurecr.io/helm
     condition: blobstorage.enabled
