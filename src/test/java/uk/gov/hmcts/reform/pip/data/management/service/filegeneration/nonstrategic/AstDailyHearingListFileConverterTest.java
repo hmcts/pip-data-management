@@ -162,7 +162,7 @@ class AstDailyHearingListFileConverterTest {
 
         softly.assertThat(document.getElementsByTag("th"))
             .as(TABLE_HEADERS_MESSAGE)
-            .hasSize(6)
+            .hasSize(7)
             .extracting(Element::text)
             .containsExactly(
                 "Appellant",
@@ -170,6 +170,7 @@ class AstDailyHearingListFileConverterTest {
                 "Case type",
                 "Hearing type",
                 "Hearing time",
+                "Tribunal",
                 "Additional information"
             );
 
@@ -245,7 +246,7 @@ class AstDailyHearingListFileConverterTest {
 
         softly.assertThat(document.getElementsByTag("th"))
             .as(TABLE_HEADERS_MESSAGE)
-            .hasSize(6)
+            .hasSize(7)
             .extracting(Element::text)
             .containsExactly(
                 "Apelydd",
@@ -253,6 +254,7 @@ class AstDailyHearingListFileConverterTest {
                 "Math o achos",
                 "Math o wrandawiad",
                 "Amser y gwrandawiad",
+                "Tribiwnlys",
                 "Gwybodaeth ychwanegol"
             );
 
@@ -291,6 +293,7 @@ class AstDailyHearingListFileConverterTest {
                 "Case type A",
                 "Hearing type A",
                 "10:30am",
+                "Tribunal A",
                 "This is additional information"
             );
     }
@@ -311,7 +314,8 @@ class AstDailyHearingListFileConverterTest {
             softly.assertThat(headingRow.getCell(2).getStringCellValue()).isEqualTo("Case type");
             softly.assertThat(headingRow.getCell(3).getStringCellValue()).isEqualTo("Hearing type");
             softly.assertThat(headingRow.getCell(4).getStringCellValue()).isEqualTo("Hearing time");
-            softly.assertThat(headingRow.getCell(5).getStringCellValue()).isEqualTo("Additional information");
+            softly.assertThat(headingRow.getCell(5).getStringCellValue()).isEqualTo("Tribunal");
+            softly.assertThat(headingRow.getCell(6).getStringCellValue()).isEqualTo("Additional information");
             softly.assertAll();
         }
     }
@@ -332,7 +336,8 @@ class AstDailyHearingListFileConverterTest {
             softly.assertThat(headingRow.getCell(2).getStringCellValue()).isEqualTo("Math o achos");
             softly.assertThat(headingRow.getCell(3).getStringCellValue()).isEqualTo("Math o wrandawiad");
             softly.assertThat(headingRow.getCell(4).getStringCellValue()).isEqualTo("Amser y gwrandawiad");
-            softly.assertThat(headingRow.getCell(5).getStringCellValue()).isEqualTo("Gwybodaeth ychwanegol");
+            softly.assertThat(headingRow.getCell(5).getStringCellValue()).isEqualTo("Tribiwnlys");
+            softly.assertThat(headingRow.getCell(6).getStringCellValue()).isEqualTo("Gwybodaeth ychwanegol");
             softly.assertAll();
         }
     }

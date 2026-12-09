@@ -5,6 +5,7 @@
     "caseType": "Case type A",
     "hearingType": "Hearing type A",
     "hearingTime": "10.30am",
+    "tribunal": "Tribunal A",
     "additionalInformation": "This is additional information"
   },
   {
@@ -13,6 +14,7 @@
     "caseType": "Case type B",
     "hearingType": "Hearing type B",
     "hearingTime": "11am",
+    "tribunal": "Tribunal B",
     "additionalInformation": "This is another additional information"
   }
 ]

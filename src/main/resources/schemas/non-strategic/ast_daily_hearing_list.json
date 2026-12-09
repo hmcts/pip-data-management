@@ -11,6 +11,7 @@
       "caseType",
       "hearingType",
       "hearingTime",
+      "tribunal",
       "additionalInformation"
     ],
     "properties": {
@@ -58,6 +59,15 @@
           "10:30am"
         ],
         "pattern": "^\\s*\\d{1,2}([:.]\\d{2})?[ap]m\\s*$"
+      },
+      "tribunal": {
+        "title": "Tribunal",
+        "type": "string",
+        "default": "",
+        "examples": [
+          "Tribunal 1"
+        ],
+        "pattern": "^(?!(.|\\r|\\n)*<[^>]+>)(.|\\r|\\n)*$"
       },
       "additionalInformation": {
         "title": "Additional information",
