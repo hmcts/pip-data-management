@@ -102,6 +102,24 @@ class CrownAdvancePddaListHelperTest {
                              "TestListNote");
     }
 
+    @Test
+    void testDefendantNameHasAsteriskWhenInCustody() {
+        Map<String, List<CrownAdvancePddaList>> listData = CrownAdvancePddaListHelper.processPayload(rawListJson);
+
+        assertThat(listData.get("To be allocated").get(0).getDefendantNames())
+            .as("Defendant in custody should have an asterisk after their name")
+            .isEqualTo("TestMaskedName2*");
+    }
+
+    @Test
+    void testDefendantNameHasNoAsteriskWhenNotInCustody() {
+        Map<String, List<CrownAdvancePddaList>> listData = CrownAdvancePddaListHelper.processPayload(rawListJson);
+
+        assertThat(listData.get("TestHearingDescription").get(0).getDefendantNames())
+            .as("Defendant not in custody should not have an asterisk")
+            .isEqualTo("TestDefendantRequestedName");
+    }
+
     @ParameterizedTest
     @CsvSource({
         "'01 January 2024', english, '01 January 2024'", // Monday
