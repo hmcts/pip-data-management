@@ -1,6 +1,7 @@
 package uk.gov.hmcts.reform.pip.data.management.service.helpers.listmanipulation;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.apache.logging.log4j.util.Strings;
 import uk.gov.hmcts.reform.pip.data.management.models.templatemodels.crownpddalist.CrownAdvancePddaList;
 import uk.gov.hmcts.reform.pip.data.management.service.helpers.GeneralHelper;
@@ -19,6 +20,7 @@ import java.util.Optional;
 
 public final class CrownAdvancePddaListHelper {
     public static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final String IN_CUSTODY = "In custody";
 
     private CrownAdvancePddaListHelper() {
     }
@@ -84,7 +86,7 @@ public final class CrownAdvancePddaListHelper {
                                                               JsonNode hearingCase) {
         String defendantNames = "";
         if (hearingCase.has("Defendants")) {
-            defendantNames = CrownPddaListHelper.formatDefendantName(hearingCase.get("Defendants"));
+            defendantNames = formatCrownAdvanceDefendantName(hearingCase.get("Defendants"));
         }
 
         String prosecutingAuthority =
@@ -117,6 +119,21 @@ public final class CrownAdvancePddaListHelper {
         String caseReference = GeneralHelper.findAndReturnNodeText(hearingCase, "CaseNumberCaTH");
         return new CrownAdvancePddaList(formattedDate, caseReference, defendantNames,
                                         prosecutingAuthority, linkedCases, listingNotes);
+    }
+
+    private static String formatCrownAdvanceDefendantName(JsonNode defendants) {
+        List<String> names = new ArrayList<>();
+        defendants.forEach(defendant -> names.add(formatDefendantNameWithCustody(defendant)));
+        return GeneralHelper.convertToDelimitedString(names, ", ");
+    }
+
+    private static String formatDefendantNameWithCustody(JsonNode defendant) {
+        String name = CrownPddaListHelper.formatDefendantName(JsonNodeFactory.instance.arrayNode().add(defendant));
+        return name + (!name.isBlank() && isInCustody(defendant) ? "*" : "");
+    }
+
+    private static boolean isInCustody(JsonNode defendant) {
+        return IN_CUSTODY.equals(GeneralHelper.findAndReturnNodeText(defendant, "CustodyStatus"));
     }
 
     public static String formatContentDate(String contentDate, String language) {
