@@ -272,6 +272,7 @@ public final class CommonMiscAttributesValidationData {
 
     public static Stream<Arguments> tribunalMandatoryAttribute() {
         Map<ListType, String> listTypeJsonFile = Map.ofEntries(
+            ListTypeEntries.AST_DAILY_HEARING_LIST_ENTRY,
             ListTypeEntries.SSCS_LONDON_DAILY_HEARING_LIST_ENTRY,
             ListTypeEntries.SSCS_MIDLANDS_DAILY_HEARING_LIST_ENTRY,
             ListTypeEntries.SSCS_NORTH_EAST_DAILY_HEARING_LIST_ENTRY,
